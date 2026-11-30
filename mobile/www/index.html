@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#C8102E" />
+    <title>XPO India</title>
+    <style>
+      :root {
+        --red: #c8102e;
+        --orange: #ff6a1a;
+        --bg: #f6f6f4;
+        --ink: #15171c;
+        --mute: #8a8f98;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        padding: 32px;
+        text-align: center;
+      }
+      .logo {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        background: linear-gradient(90deg, var(--red), var(--orange));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .ring {
+        width: 34px;
+        height: 34px;
+        border: 3px solid rgba(200, 16, 46, 0.18);
+        border-top-color: var(--red);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .msg {
+        font-size: 14px;
+        color: var(--mute);
+        max-width: 280px;
+        line-height: 1.5;
+      }
+      .retry {
+        display: none;
+        margin-top: 6px;
+        border: 0;
+        background: var(--red);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 22px;
+        border-radius: 12px;
+      }
+      .offline .ring {
+        display: none;
+      }
+      .offline .retry {
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="wrap">
+      <div class="logo">XPO</div>
+      <div class="ring" id="ring"></div>
+      <div class="msg" id="msg">Starting XPO India…</div>
+      <button class="retry" id="retry" onclick="location.reload()">Try again</button>
+    </div>
+    <script>
+      // This local bundle is the native shell's fallback. In normal use the app
+      // loads the live site via Capacitor server.url; this screen shows only while
+      // that loads or if the device is offline.
+      setTimeout(function () {
+        if (!navigator.onLine) {
+          document.getElementById('wrap').classList.add('offline');
+          document.getElementById('msg').textContent =
+            'You appear to be offline. Connect to the internet to use XPO India.';
+        }
+      }, 4000);
+    </script>
+  </body>
+</html>
