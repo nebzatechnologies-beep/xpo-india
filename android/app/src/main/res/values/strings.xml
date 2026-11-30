@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">XPO India</string>
+    <string name="title_activity_main">XPO India</string>
+    <string name="package_name">com.xpoindia.app</string>
+    <string name="custom_url_scheme">com.xpoindia.app</string>
+</resources>
